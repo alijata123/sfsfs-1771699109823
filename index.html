@@ -1,0 +1,432 @@
+<!-- BEGIN: index.html -->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SFSFS | Next-Gen Digital Ecosystems</title>
+    <meta name="description" content="We build scalable, high-performance digital solutions that drive growth and redefine industry standards.">
+    
+    <style>
+        /* ==========================================================================
+           1. CSS VARIABLES & DESIGN SYSTEM (2025 Standards)
+           ========================================================================== */
+        :root {
+            /* Color Palette */
+            --primary: #3B82F6;
+            --primary-hover: #2563EB;
+            --primary-light: rgba(59, 130, 246, 0.1);
+            
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --text-light: #94A3B8;
+            
+            --bg-base: #F8FAFC;
+            
+            /* Glassmorphism System */
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-bg-hover: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-border-highlight: rgba(255, 255, 255, 1);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+            --glass-shadow-hover: 0 15px 40px 0 rgba(31, 38, 135, 0.1);
+            --blur-amount: 20px;
+            
+            /* Typography */
+            --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            
+            /* Spacing & Layout */
+            --section-padding: clamp(5rem, 8vw, 8rem);
+            --container-width: 1280px;
+            --radius-sm: 12px;
+            --radius-md: 24px;
+            --radius-lg: 32px;
+            
+            /* Animation */
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-smooth: all 0.5s var(--ease-out-expo);
+        }
+
+        /* ==========================================================================
+           2. RESET & BASE STYLES
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--text-main);
+            background-color: var(--bg-base);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-base); }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-light); }
+
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; }
+        button { border: none; background: none; cursor: pointer; font-family: inherit; }
+        
+        .container {
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Typography Utilities */
+        h1, h2, h3, h4 { font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary) 0%, #8B5CF6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ==========================================================================
+           3. BACKGROUND ANIMATION (Provides context for Glassmorphism)
+           ========================================================================== */
+        .bg-mesh {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            background: #F1F5F9;
+        }
+        
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: float 20s infinite ease-in-out alternate;
+        }
+        
+        .blob-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: rgba(59, 130, 246, 0.4); border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+        .blob-2 { bottom: -20%; right: -10%; width: 60vw; height: 60vw; background: rgba(139, 92, 246, 0.3); border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; animation-delay: -5s; }
+        .blob-3 { top: 40%; left: 30%; width: 40vw; height: 40vw; background: rgba(236, 72, 153, 0.2); border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; animation-delay: -10s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            50% { transform: translate(5%, 5%) rotate(5deg) scale(1.05); }
+            100% { transform: translate(-5%, -5%) rotate(-5deg) scale(0.95); }
+        }
+
+        /* ==========================================================================
+           4. GLASSMORPHISM UTILITY
+           ========================================================================== */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--blur-amount)) saturate(150%);
+            -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(150%);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--glass-shadow);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Inner light reflection for premium feel */
+        .glass-panel::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+            opacity: 0.5; z-index: 1;
+        }
+
+        /* ==========================================================================
+           5. NAVIGATION
+           ========================================================================== */
+        .navbar {
+            position: fixed;
+            top: 1.5rem; left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 3rem);
+            max-width: var(--container-width);
+            z-index: 1000;
+            padding: 1rem 1.5rem;
+            border-radius: 100px; /* Pill shape */
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem; font-weight: 800; letter-spacing: -0.05em;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+
+        .nav-logo svg { width: 28px; height: 28px; }
+
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a {
+            font-weight: 500; font-size: 0.95rem; color: var(--text-main);
+            position: relative; padding: 0.5rem 0;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+            background: var(--primary); transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        .btn-primary {
+            background: var(--primary); color: white;
+            padding: 0.875rem 1.75rem; border-radius: 100px;
+            font-weight: 600; font-size: 0.95rem;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.39);
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+            background: var(--primary-hover);
+        }
+
+        .hamburger { display: none; flex-direction: column; gap: 5px; z-index: 1001; }
+        .hamburger span {
+            width: 24px; height: 2px; background: var(--text-main);
+            transition: 0.3s ease;
+        }
+
+        /* ==========================================================================
+           6. HERO SECTION
+           ========================================================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            padding-top: 6rem; position: relative;
+        }
+
+        .hero-content { text-align: center; max-width: 900px; margin: 0 auto; z-index: 2; }
+
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.5rem 1rem; border-radius: 100px;
+            font-size: 0.875rem; font-weight: 600; margin-bottom: 2rem;
+            animation: slideUpFade 1s var(--ease-out-expo) forwards; opacity: 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 6vw, 5.5rem);
+            margin-bottom: 1.5rem;
+            animation: slideUpFade 1s var(--ease-out-expo) 0.1s forwards; opacity: 0;
+        }
+
+        .hero p {
+            font-size: clamp(1.125rem, 2vw, 1.375rem);
+            color: var(--text-muted); margin-bottom: 2.5rem; max-width: 700px; margin-inline: auto;
+            animation: slideUpFade 1s var(--ease-out-expo) 0.2s forwards; opacity: 0;
+        }
+
+        .hero-cta {
+            display: flex; gap: 1rem; justify-content: center; align-items: center; flex-wrap: wrap;
+            animation: slideUpFade 1s var(--ease-out-expo) 0.3s forwards; opacity: 0;
+        }
+
+        .btn-secondary {
+            background: var(--glass-bg); color: var(--text-main);
+            padding: 0.875rem 1.75rem; border-radius: 100px;
+            font-weight: 600; font-size: 0.95rem;
+            border: 1px solid var(--glass-border);
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(10px);
+        }
+        .btn-secondary:hover { background: white; transform: translateY(-2px); }
+
+        /* Floating glass cards in hero */
+        .hero-floating-card {
+            position: absolute; padding: 1.5rem; border-radius: 20px;
+            display: flex; align-items: center; gap: 1rem;
+            animation: float 6s infinite ease-in-out alternate;
+            display: none; /* Hidden on mobile */
+        }
+        .fc-1 { top: 25%; left: 5%; animation-delay: 0s; }
+        .fc-2 { bottom: 20%; right: 5%; animation-delay: -3s; }
+
+        @media (min-width: 1024px) { .hero-floating-card { display: flex; } }
+
+        /* ==========================================================================
+           7. STATS / COUNTER SECTION
+           ========================================================================== */
+        .stats-wrapper {
+            padding: 3rem; margin-top: -3rem; position: relative; z-index: 10;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem; text-align: center; border-radius: var(--radius-lg);
+        }
+        
+        .stat-item h3 { font-size: 3rem; color: var(--primary); margin-bottom: 0.5rem; }
+        .stat-item p { font-size: 1rem; font-weight: 500; color: var(--text-muted); }
+
+        /* ==========================================================================
+           8. BENTO BOX FEATURES (2025 Trend)
+           ========================================================================== */
+        .section { padding: var(--section-padding) 0; position: relative; z-index: 2; }
+        
+        .section-header { text-align: center; max-width: 700px; margin: 0 auto 4rem auto; }
+        .section-header h2 { font-size: clamp(2.5rem, 4vw, 3.5rem); margin-bottom: 1rem; }
+        .section-header p { font-size: 1.125rem; color: var(--text-muted); }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.5rem;
+            auto-rows: minmax(280px, auto);
+        }
+
+        .bento-card {
+            padding: 2.5rem; display: flex; flex-direction: column; justify-content: space-between;
+            grid-column: span 12; /* Default mobile */
+        }
+        
+        .bento-card:hover {
+            background: var(--glass-bg-hover);
+            border-color: var(--glass-border-highlight);
+            transform: translateY(-4px);
+            box-shadow: var(--glass-shadow-hover);
+        }
+
+        .bento-icon {
+            width: 56px; height: 56px; border-radius: 16px;
+            background: var(--primary-light); color: var(--primary);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 2rem; transition: var(--transition-smooth);
+        }
+        .bento-card:hover .bento-icon { transform: scale(1.1) rotate(5deg); background: var(--primary); color: white; }
+
+        .bento-content h3 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+        .bento-content p { color: var(--text-muted); font-size: 1rem; }
+
+        /* Desktop Grid Mapping */
+        @media (min-width: 768px) {
+            .bento-card:nth-child(1) { grid-column: span 8; } /* Large feature */
+            .bento-card:nth-child(2) { grid-column: span 4; } /* Small feature */
+            .bento-card:nth-child(3) { grid-column: span 4; } /* Small feature */
+            .bento-card:nth-child(4) { grid-column: span 8; } /* Large feature */
+        }
+        
+        /* Visual embellishments inside bento cards */
+        .bento-visual {
+            margin-top: 2rem; flex-grow: 1; border-radius: var(--radius-sm);
+            background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, transparent 100%);
+            border: 1px solid rgba(255,255,255,0.4);
+            position: relative; overflow: hidden;
+            display: flex; align-items: flex-end; justify-content: center;
+        }
+
+        /* ==========================================================================
+           9. FAQ / ACCORDION
+           ========================================================================== */
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        
+        .faq-item {
+            margin-bottom: 1rem; border-radius: 16px;
+            overflow: hidden; cursor: pointer;
+        }
+        
+        .faq-header {
+            padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center;
+            font-weight: 600; font-size: 1.125rem;
+        }
+        
+        .faq-icon {
+            width: 24px; height: 24px; position: relative;
+            transition: transform 0.3s ease;
+        }
+        .faq-icon::before, .faq-icon::after {
+            content: ''; position: absolute; background: var(--primary);
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+        }
+        .faq-icon::before { width: 14px; height: 2px; }
+        .faq-icon::after { width: 2px; height: 14px; transition: 0.3s ease; }
+        
+        .faq-item.active .faq-icon { transform: rotate(180deg); }
+        .faq-item.active .faq-icon::after { height: 0; }
+        
+        .faq-content {
+            padding: 0 2rem; max-height: 0; overflow: hidden;
+            transition: max-height 0.4s var(--ease-out-expo), padding 0.4s var(--ease-out-expo);
+            color: var(--text-muted);
+        }
+        .faq-item.active .faq-content { padding-bottom: 1.5rem; max-height: 200px; }
+
+        /* ==========================================================================
+           10. CONTACT FORM
+           ========================================================================== */
+        .contact-layout {
+            display: grid; grid-template-columns: 1fr; gap: 4rem;
+        }
+        @media (min-width: 1024px) { .contact-layout { grid-template-columns: 1fr 1fr; align-items: center; } }
+        
+        .contact-info h2 { font-size: clamp(2rem, 3vw, 3rem); margin-bottom: 1.5rem; }
+        .contact-info p { color: var(--text-muted); font-size: 1.125rem; margin-bottom: 2rem; }
+        
+        .contact-method {
+            display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;
+            padding: 1rem; border-radius: 16px; transition: var(--transition-smooth);
+        }
+        .contact-method:hover { background: rgba(255,255,255,0.5); transform: translateX(10px); }
+        .cm-icon {
+            width: 48px; height: 48px; border-radius: 50%; background: white;
+            display: flex; align-items: center; justify-content: center; color: var(--primary);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .contact-form-card { padding: 3rem; border-radius: var(--radius-lg); }
+        
+        .form-group { position: relative; margin-bottom: 2rem; }
+        
+        .form-control {
+            width: 100%; padding: 1.25rem 1rem;
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 12px; font-size: 1rem; color: var(--text-main);
+            transition: all 0.3s ease; font-family: inherit;
+        }
+        .form-control:focus {
+            outline: none; background: rgba(255, 255, 255, 0.8);
+            border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light);
+        }
+        
+        .form-label {
+            position: absolute; left: 1rem; top: 1.25rem;
+            color: var(--text-muted); transition: all 0.3s ease;
+            pointer-events: none; transform-origin: left top;
+        }
+        
+        /* Floating Label Logic */
+        .form-control:focus ~ .form-label,
+        .form-control:not(:placeholder-shown) ~ .form-label {
+            transform: translateY(-2.2rem) scale(0.85);
+            color: var(--primary); font-weight: 600;
+        }
+
+        textarea.form-control { resize: vertical; min-height: 120px; }
+
+        /* ==========================================================================
+           11. FOOTER
+           ========================================================================== */
+        .footer {
+            padding: 4rem 0 2rem; margin-top: 4rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            position: relative; z-index: 2;
+        }
+        
+        .footer-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem; margin-bottom: 3rem;
+        }
+        
+        .footer-brand p { color: var(--text-muted); margin-top: 1rem; }
+        .footer-col h4 { font-size: 1.125rem; margin-bottom: 1.5rem; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 0.75rem; }
+</style>
+</body>
+</html>
